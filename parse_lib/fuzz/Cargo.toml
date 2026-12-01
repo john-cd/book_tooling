@@ -16,7 +16,7 @@ cargo-fuzz = true
 
 [workspace.package]
 license-file = "../../LICENSE"
-rust-version = "1.98.1"
+rust-version = "1.100.1"
 
 [workspace.lints.clippy]
 await_holding_lock = "warn"

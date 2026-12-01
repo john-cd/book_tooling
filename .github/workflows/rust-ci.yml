@@ -194,8 +194,8 @@ jobs:
           persist-credentials: false
       # Install the compiler/components required by this lane. Keep the stable, minimum-version and
       # formatter toolchains distinct where their contracts differ.
-      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # 1.98.1
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # 1.100.1
         with:
-          toolchain: 1.98.1
+          toolchain: 1.100.1
       - name: Check declared minimum version
         run: cargo check --workspace --all-targets --locked
