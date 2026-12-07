@@ -11,3 +11,7 @@ At `9a7b290`, `just cargo test --workspace --locked --offline` passed 428 tests,
 Unicode CLI regression and doctests. `just cargo clippy --workspace --all-targets --locked
 --offline -- -D warnings`, `just format-check`, and `dprint check` also passed. Human review
 markers remain pending.
+
+## Hosted verification
+
+On `develop`, [CI](https://github.com/john-cd/book_tooling/actions/runs/46574000885) passed at `b898c575`.
