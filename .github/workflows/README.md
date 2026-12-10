@@ -48,7 +48,7 @@ test fixtures, Rust files, manifests and workflow changes retain the full CI lan
 Clippy, Nextest and doctests stay in one job so they share build outputs. Cross-platform manual
 runs execute repository hooks and configuration checks only on Linux; build/tests run on each OS.
 
-[Trusted Windows checks](https://github.com/john-cd/local_runners/actions/workflows/rust-repositories.yml)
+[Trusted Windows checks](https://github.com/john-cd-labs/local_runners/actions/workflows/rust-repositories.yml)
 use the existing J-RAZER runner, manually dispatched by the owner, and always resolve current
 `develop`. Static mode checks formatting/workflows. Full mode runs Clippy, tests and doctests,
 requires 15 GiB free on D:, uses two Cargo workers and isolated persistent runner output roots.
