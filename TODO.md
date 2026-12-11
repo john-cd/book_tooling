@@ -14,6 +14,6 @@ markers remain pending.
 
 ## Hosted verification
 
-On `develop`, [CI](https://github.com/john-cd/book_tooling/actions/runs/46574000885) passed at `b898c575`.
+On `develop`, [CI](https://github.com/john-cd/book_tooling/actions/runs/48701581407) passed at `ea7a5123` after the dependency lockfile refresh.
 The [development image build and pinned tool checks](https://github.com/john-cd/book_tooling/actions/runs/48683202702)
 passed on GitHub-hosted Linux at `2ad39502`.
