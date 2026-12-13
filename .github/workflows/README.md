@@ -86,7 +86,7 @@ Events: `workflow_dispatch`. Branch/path filters and manual defaults are defined
 
 | Job | Runs on / reuse | Dependencies | Guard | Main checks or side effects |
 | --- | --- | --- | --- | --- |
-| build | "ubuntu-latest" | [] | Successful dependencies (default) | Check out; Set up Docker Buildx; Build image; Check pinned tools |
+| build | "ubuntu-latest" | [] | Successful dependencies (default) | Check out; Set up Docker Buildx; Expose the GitHub Actions cache runtime; Build image; Check pinned tools |
 
 ### [Fuzz](fuzz.yml)
 

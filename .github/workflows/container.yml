@@ -42,10 +42,15 @@ jobs:
           persist-credentials: false
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      # The Compose CLI uses the runner cache runtime for the type=gha backend.
+      - name: Expose the GitHub Actions cache runtime
+        uses: crazy-max/ghaction-github-runtime@878d8b7a6623bf7103d29f99dc61bf060c1253a5 # v4.1.0
       - name: Build image
         shell: bash
         run: |
           set -euo pipefail
+          : "${ACTIONS_RESULTS_URL:?GitHub Actions cache service URL is missing}"
+          : "${ACTIONS_RUNTIME_TOKEN:?GitHub Actions cache runtime token is missing}"
           docker compose --env-file .devcontainer/.env \
             -f .devcontainer/compose.yaml \
             -f .devcontainer/compose.ci.yaml build
