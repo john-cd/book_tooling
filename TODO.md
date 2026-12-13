@@ -17,4 +17,7 @@ markers remain pending.
 On `develop`, [CI](https://github.com/john-cd/book_tooling/actions/runs/48701581407) passed at `ea7a5123` after the dependency lockfile refresh.
 The [development image build and pinned tool checks](https://github.com/john-cd/book_tooling/actions/runs/48683202702)
 passed on GitHub-hosted Linux at `2ad39502`.
-Hosted cache export and reuse are tracked in [#107](https://github.com/john-cd/book_tooling/issues/107).
+Hosted cache export and reuse passed for [#107](https://github.com/john-cd/book_tooling/issues/107).
+The [first build](https://github.com/john-cd/book_tooling/actions/runs/49114957511) exported its
+BuildKit cache in a 117-second build step. The [repeat build](https://github.com/john-cd/book_tooling/actions/runs/49115214420)
+imported the cache, reused four steps, and completed its build step in 46 seconds.
