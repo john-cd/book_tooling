@@ -101,3 +101,19 @@ The project is organized as a Rust workspace optimized for high-performance Mark
 - `parse_lib` is the reusable parsing and traversal layer and owns the public AST.
 - `rust_rate` is independent from the Markdown pipeline and provides repository-analysis helpers.
 - `parse_lib::markdown` is the supported standalone parser surface; lower-level parsing helpers are intentionally kept internal unless re-exported.
+
+## Proposed design for external link review for documentation teams
+
+Proposal [#109](https://github.com/john-cd/book_tooling/issues/109) | [Requirements](requirements.md#external-link-review-for-documentation-teams)
+
+Collect source occurrences before deduplicating HTTP requests in `book_tool`. Reuse the current
+checker and retry limits. Map final responses to categories separately from the CI policy. Keep
+offline reference resolution in mdbook-utils.
+
+Compare versioned reports by normalized destination fingerprint and relative source file.
+Exclude line numbers from identity. Strip credentials, query values and fragments from displayed
+destinations and diagnostics. Keep only a fingerprint for matching sensitive variants.
+
+Reject incompatible baselines and unsafe output paths before scanning. Emit counts for known,
+new, recovered and unverified findings. Preserve evidence of both a regression and a partial
+scan in a mixed run. Never invoke reference cleanup in report mode.
