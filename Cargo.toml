@@ -21,13 +21,13 @@ description = "A collection of Rust-based tools for processing Markdown files, p
 
 [workspace.dependencies]
 # Format diagnostic reports, including highlighting snippets of text
-annotate-snippets = "0.12.17"
+annotate-snippets = "0.12.18"
 # Flexible concrete Error type built on std::error::Error
-anyhow = "1.0.104"
+anyhow = "1.0.105"
 # Markdown badge and link templates shared by book_tool and rust_rate.
 book_templates = { path = "./book_templates" }
 # A simple to use, efficient, and full-featured Command Line Argument Parser
-clap = { version = "4.6.7", features = ["derive"] }
+clap = { version = "4.6.10", features = ["derive"] }
 # Provides statistical microbenchmarking, output formatting, and benchmark comparison tools.
 divan = "0.1.21"
 # A bridge between std::io::Write and std::fmt::Write.
@@ -35,7 +35,7 @@ fmt2io = "1.0.0"
 # An implementation of futures and streams featuring zero allocations, composability, and iterator-like interfaces.
 futures = "0.3.34"
 # HTTP date parsing and formatting
-httpdate = "1.0.3"
+httpdate = "1.0.4"
 # Full Unicode case folding for CommonMark reference labels.
 icu_casemap = "2.4.0"
 # Stores multiple values for each key in a map-like collection.
@@ -45,31 +45,31 @@ parse_lib = { path = "./parse_lib" }
 # Hypothesis-like property-based testing and shrinking.
 proptest = "1.12.0"
 # A lightweight regex engine that optimizes for binary size and compilation time.
-regex = "1.13.1"
+regex = "1.13.2"
 # Keep Rustls, HTTP/2, JSON, and charset support without macOS system-proxy's conflicting core-foundation version.
 # higher level HTTP client library
 reqwest = { version = "0.13.5", default-features = false, features = ["charset", "http2", "json", "rustls", "stream"] }
 # A generic serialization/deserialization framework
-serde = { version = "1.0.229", features = ["derive"] }
+serde = { version = "1.0.230", features = ["derive"] }
 # A JSON serialization file format
-serde_json = "1.0.154"
+serde_json = "1.0.157"
 # A library for managing temporary files and directories.
 same-file = "1.0.6"
 tempfile = "3.27.0"
 # Derives standard Error implementations for custom Rust error types.
 thiserror = "2.0.21"
 # An event-driven, non-blocking I/O platform for writing asynchronous I/O backed applications.
-tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros"] }
+tokio = { version = "1.54.2", features = ["rt-multi-thread", "macros"] }
 # A native Rust encoder and decoder of TOML-formatted files and streams. Provides implementations of the standard Serialize/Deserialize traits for...
-toml = "1.2.1"
+toml = "1.2.3"
 # Workspace code uses tracing events and does not need the optional attribute macros.
-tracing = { version = "0.1.44", default-features = false, features = ["std"] }
+tracing = { version = "0.1.45", default-features = false, features = ["std"] }
 # Utilities for implementing and composing `tracing` subscribers.
-tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
 # URL library for Rust, based on the WHATWG URL Standard
-url = "2.5.8"
+url = "2.5.9"
 # Recursively walk a directory.
-walkdir = "2.5.0"
+walkdir = "2.5.1"
 # A byte-oriented, zero-copy, parser combinators library
 winnow = "1.0.5"
 
