@@ -28,10 +28,27 @@ fn collect_active_external_links(
     doc: &parse_lib::Document<'_>,
     unused_refdefs: Option<&HashSet<String>>,
 ) -> HashSet<Url> {
-    /// Collects unique external URLs while visiting a parsed Markdown document.
+    let mut urls = HashSet::new();
+    visit_external_links(doc, unused_refdefs, |url, _| {
+        urls.insert(url);
+    });
+    urls
+}
+
+mod report;
+
+pub use report::review;
+
+/// Keep the original URL slice for byte-accurate source locations before deduplication.
+fn visit_external_links(
+    doc: &parse_lib::Document<'_>,
+    unused_refdefs: Option<&HashSet<String>>,
+    mut record: impl FnMut(Url, &str),
+) {
+    /// Collects external URL occurrences while visiting a parsed Markdown document.
     struct ActiveLinkCollector<'a> {
         /// HTTP and HTTPS destinations found in the document.
-        urls: HashSet<Url>,
+        record: &'a mut dyn FnMut(Url, &str),
         /// Labels of definitions to skip because analysis proved them unused.
         unused_refdefs: Option<&'a HashSet<String>>,
     }
@@ -42,7 +59,7 @@ fn collect_active_external_links(
             if let Ok(parsed) = Url::parse(url)
                 && matches!(parsed.scheme(), "http" | "https")
             {
-                self.urls.insert(parsed);
+                (self.record)(parsed, url);
             }
         }
     }
@@ -78,11 +95,10 @@ fn collect_active_external_links(
     }
 
     let mut collector = ActiveLinkCollector {
-        urls: HashSet::new(),
+        record: &mut record,
         unused_refdefs,
     };
     collector.visit_document(doc);
-    collector.urls
 }
 
 /// When `check_refdefs` is `true`, the workflow reports unused reference definitions.

@@ -102,7 +102,7 @@ The project is organized as a Rust workspace optimized for high-performance Mark
 - `rust_rate` is independent from the Markdown pipeline and provides repository-analysis helpers.
 - `parse_lib::markdown` is the supported standalone parser surface; lower-level parsing helpers are intentionally kept internal unless re-exported.
 
-## Proposed design for external link review for documentation teams
+## External link review for documentation teams
 
 Proposal [#109](https://github.com/john-cd/book_tooling/issues/109) | [Requirements](requirements.md#external-link-review-for-documentation-teams)
 

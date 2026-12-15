@@ -56,6 +56,12 @@ enum Commands {
         /// Directories to check.
         #[arg(required = true)]
         directories: Vec<PathBuf>,
+        /// Write a new, read-only HTTP review report for a single source directory.
+        #[arg(long, conflicts_with_all = ["refdefs", "delete"])]
+        report: Option<PathBuf>,
+        /// Compare missing destinations with a previous versioned report.
+        #[arg(long, requires = "report")]
+        baseline: Option<PathBuf>,
         /// Also detect and optionally delete unused reference definitions.
         #[arg(short, long)]
         refdefs: bool,
@@ -136,11 +142,19 @@ enum Commands {
 /// Parses the command line, initializes tracing, and runs the selected workflow.
 #[tokio::main]
 async fn main() -> ExitCode {
-    tracing_subscriber::fmt()
-        .with_env_filter(tracing_subscriber::EnvFilter::from_default_env())
-        .init();
-
     let cli = Cli::parse();
+    // Verbose HTTP traces can contain the raw destination, including query values.
+    if !matches!(
+        &cli.command,
+        Commands::LinkCheck {
+            report: Some(_),
+            ..
+        }
+    ) {
+        tracing_subscriber::fmt()
+            .with_env_filter(tracing_subscriber::EnvFilter::from_default_env())
+            .init();
+    }
     match run(cli).await {
         Ok(code) => code,
         Err(error) => {
@@ -161,10 +175,25 @@ async fn run(cli: Cli) -> Result<ExitCode> {
         }
         Commands::LinkCheck {
             directories,
+            report,
+            baseline,
             refdefs,
             delete,
             scope,
         } => {
+            if let Some(output) = report {
+                let [root] = directories.as_slice() else {
+                    anyhow::bail!("--report needs exactly one source directory");
+                };
+                let code = book_tool::link_check::review(
+                    root,
+                    output,
+                    baseline.as_deref(),
+                    &scope.to_scope(),
+                )
+                .await?;
+                return Ok(ExitCode::from(code));
+            }
             book_tool::link_check::execute(
                 directories.clone(),
                 *refdefs,

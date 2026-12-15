@@ -13,7 +13,7 @@
 
 ## External link review for documentation teams
 
-Proposal [#109](https://github.com/john-cd/book_tooling/issues/109) | [Proposed design](architecture.md#proposed-design-for-external-link-review-for-documentation-teams)
+Proposal [#109](https://github.com/john-cd/book_tooling/issues/109) | [Design](architecture.md#external-link-review-for-documentation-teams)
 
 A release editor should be able to tell which external links have newly disappeared and where to
 fix them. Offer an opt-in, read-only comparison with a prior report and leave default link

@@ -187,6 +187,44 @@ command without contacting external sites. Each unique URL is checked once per
 run; results are not cached between runs, and the checker has no in-memory
 response cache.
 
+### Review HTTP failures in CI
+
+Use one source directory and a **new file outside that directory** for each
+report. Supply the baseline explicitly. Report mode rejects existing files,
+links, cleanup options and incomplete or incompatible baselines. It does not
+rewrite sources or update the baseline.
+
+```sh
+book_tool link-check ./src --report ../before.json
+book_tool link-check ./src --report ../after.json --baseline ../before.json
+```
+
+With no baseline, every confirmed missing destination is new. Save the first
+report even when the command exits with code 2. Compare the same relative
+source tree and scope on subsequent runs. The normal command without
+`--report` retains its existing behavior.
+
+The version 1 JSON maps SHA-256 fingerprints of normalized request URLs to
+their final status, category and relative source paths with one-based lines
+and UTF-8 byte columns. Fragments are ignored. Credentials and query strings
+affect the fingerprint but are omitted from display. Report mode disables
+tracing to keep raw HTTP diagnostics out of CI logs. Paths remain visible.
+
+- `reachable` covers 2xx. Only a successful check of the same destination in
+  the same file proves recovery. Moving a link between lines has no effect.
+- `missing` covers 404 and 410. The report groups new and known failures by
+  destination and file. Each group counts distinct destinations.
+- `restricted` covers 401, 403 and 407. Other final responses outside the
+  listed categories are `other`.
+- `transient` covers transport failures, timeouts, 408, 429 and server errors.
+  These make a scan incomplete. An absent, restricted or otherwise unconfirmed
+  previous failure remains unverified, including when a chapter was skipped.
+
+Exit codes are 0 for a complete scan without new missing links, 1 for an
+operational error, 2 for new missing links, 3 for incomplete evidence and 4 for
+both new missing links and incomplete evidence. A traversal error, no readable
+files or a skipped unreadable or malformed chapter also makes a scan incomplete.
+
 ### Audit Reference Definitions
 
 Writes a JSON report with definition locations, include provenance, and

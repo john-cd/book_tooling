@@ -998,3 +998,58 @@ fn link_check_cleanup_honors_file_scope() -> anyhow::Result<()> {
     assert!(cleaned.contains("[keep]: /live"));
     Ok(())
 }
+
+/// A repeated report stays stable across runs and never logs the private query or credentials.
+#[test]
+fn link_report_redacts_verbose_diagnostics_and_compares_baselines() {
+    let missing = "HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
+    let server = TestHttpServer::spawn_with_responses(vec![missing.to_owned(); 6]);
+    let temp = tempdir().expect("create temp dir");
+    let source = temp.path().join("src");
+    fs::create_dir_all(&source).expect("create source");
+    let url = server
+        .url("/gone?key=private-value#hidden-section")
+        .replace("http://", "http://alice:secret-password@");
+    let markdown = format!("[first]({url})\n\n[second]({url})\n");
+    write_markdown_file(&source, "chapter.md", &markdown);
+    let first = temp.path().join("first.json");
+    let repeat = temp.path().join("repeat.json");
+    let compared = temp.path().join("compared.json");
+    for path in [&first, &repeat, &compared] {
+        let mut command = book_tool_command();
+        command
+            .env("RUST_LOG", "trace")
+            .arg("link-check")
+            .arg(&source)
+            .arg("--report")
+            .arg(path);
+        let expected: i32 = if path == &compared {
+            command.arg("--baseline").arg(&first);
+            0
+        } else {
+            2
+        };
+        let output = command.output().expect("run report command");
+        assert_eq!(output.status.code(), Some(expected));
+        let report = fs::read(path).expect("report");
+        for bytes in [&output.stdout, &output.stderr, &report] {
+            let text = String::from_utf8_lossy(bytes);
+            for private in [
+                "private-value",
+                "secret-password",
+                "alice:",
+                "hidden-section",
+            ] {
+                assert!(!text.contains(private));
+            }
+        }
+    }
+    assert_eq!(
+        fs::read(first).expect("first"),
+        fs::read(repeat).expect("repeat")
+    );
+    assert_eq!(
+        fs::read_to_string(source.join("chapter.md")).expect("unchanged"),
+        markdown
+    );
+}

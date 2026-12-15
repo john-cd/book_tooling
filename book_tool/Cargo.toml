@@ -20,6 +20,7 @@ default = ["cli"]
 directives = []
 cli = [
     "directives",
+    "dep:aws-lc-rs",
     "dep:clap",
     "dep:httpdate",
     "dep:reqwest",
@@ -34,6 +35,8 @@ cli = [
 [dependencies]
 # Flexible concrete Error type built on std::error::Error
 anyhow = { workspace = true }
+# Reuse the HTTP stack for SHA-256 destination identities.
+aws-lc-rs = { workspace = true, optional = true }
 # Markdown badge and link templates shared by book_tool and rust_rate.
 book_templates = { workspace = true }
 # A simple to use, efficient, and full-featured Command Line Argument Parser
@@ -44,10 +47,10 @@ httpdate = { workspace = true, optional = true }
 icu_casemap = { workspace = true, optional = true }
 # A collection of Rust-based tools for processing Markdown files, particularly for books and documentation projects.
 parse_lib = { workspace = true }
-# higher level HTTP client library
-reqwest = { workspace = true, optional = true }
 # A lightweight regex engine for repository-audit CLI commands.
 regex = { workspace = true, optional = true }
+# higher level HTTP client library
+reqwest = { workspace = true, optional = true }
 # Compare source and report file identities across platforms.
 same-file = { workspace = true }
 # A generic serialization/deserialization framework
