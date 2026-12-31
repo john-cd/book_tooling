@@ -62,8 +62,8 @@ export CARGO_TARGET_DIR := target_dir
 export CARGO_BUILD_TARGET_DIR := target_dir
 host_build_volume := if os() == "windows" { trim(shell('pwsh.exe -NoLogo -NoProfile -File "$1" -BuildRoot "$2"', join(root, "scripts/cargo-host.ps1"), code_build_root)) } else { "ok" }
 export CARGO_BUILD_BUILD_DIR := if host_build_volume == "ok" { build_dir } else { error("Cargo build root must use NTFS or ReFS (Rust 1.100.0 or newer)") }
-export RUSTC_WRAPPER := "sccache"
-export CARGO_BUILD_RUSTC_WRAPPER := "sccache"
+export RUSTC_WRAPPER := env("RUSTC_WRAPPER", "sccache")
+export CARGO_BUILD_RUSTC_WRAPPER := env("CARGO_BUILD_RUSTC_WRAPPER", "sccache")
 export CARGO_INCREMENTAL := "0"
 export SCCACHE_DIR := code_sccache_root
 export SCCACHE_BASEDIRS := sccache_basedirs
