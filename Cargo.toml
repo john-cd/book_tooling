@@ -71,7 +71,7 @@ tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
 # URL library for Rust, based on the WHATWG URL Standard
 url = "2.5.9"
 # Recursively walk a directory.
-walkdir = "2.5.1"
+walkdir = "3.1.1"
 # A byte-oriented, zero-copy, parser combinators library
 winnow = "1.0.5"
 
